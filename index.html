@@ -1,1 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gym Control - Gestión de Gimnasio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f4f6f9; color: #333; line-height: 1.6; }
+    header { background: #1e293b; color: #fff; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    header h1 { font-size: 1.5rem; color: #38bdf8; }
+    nav a { color: #fff; text-decoration: none; margin-left: 1.2rem; font-weight: bold; }
+    nav a:hover { color: #38bdf8; }
+    .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+    section { background: #fff; padding: 1.5rem; margin-bottom: 1.5rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    h2 { color: #1e293b; margin-bottom: 1rem; border-bottom: 2px solid #38bdf8; padding-bottom: 0.3rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+    .card { border: 1px solid #cbd5e1; border-radius: 6px; padding: 1rem; text-align: center; }
+    .card h3 { color: #0284c7; margin-bottom: 0.5rem; }
+    .price { font-size: 1.4rem; font-weight: bold; color: #16a34a; margin: 0.5rem 0; }
+    form { display: grid; gap: 0.8rem; }
+    input, select, button { padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 5px; font-size: 1rem; width: 100%; }
+    button { background: #0284c7; color: #fff; border: none; font-weight: bold; cursor: pointer; }
+    button:hover { background: #0369a1; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 0.6rem; text-align: left; }
+    th { background: #e2e8f0; }
+    .msg { color: #16a34a; font-weight: bold; margin-top: 0.5rem; }
+    footer { text-align: center; padding: 1rem; background: #1e293b; color: #94a3b8; margin-top: 2rem; }
+    @media (max-width: 600px) {
+      header { flex-direction: column; text-align: center; }
+      nav { margin-top: 0.8rem; }
+      nav a { margin: 0 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>💪 Gym Control</h1>
+    <nav>
+      <a href="#usuarios">Usuarios</a>
+      <a href="#membresias">Membresías</a>
+      <a href="#pagos">Pagos</a>
+    </nav>
+  </header>
 
+  <div class="container">
+    <section id="usuarios">
+      <h2>Registro de Usuarios</h2>
+      <form onsubmit="registrarUsuario(event)">
+        <input type="text" id="nombre" placeholder="Nombre completo del socio" required>
+        <input type="text" id="documento" placeholder="Número de documento" required>
+        <input type="email" id="correo" placeholder="Correo electrónico" required>
+        <button type="submit">Guardar Usuario</button>
+      </form>
+      <p id="msgUsuario" class="msg"></p>
+    </section>
+
+    <section id="membresias">
+      <h2>Planes y Membresías</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Plan Mensual</h3>
+          <p>Acceso ilimitado a zona de pesas y cardio.</p>
+          <p class="price">$75.000 COP</p>
+        </div>
+        <div class="card">
+          <h3>Plan Trimestral</h3>
+          <p>Acceso total + valoración física inicial.</p>
+          <p class="price">$200.000 COP</p>
+        </div>
+        <div class="card">
+          <h3>Plan Anual</h3>
+          <p>Acceso VIP + clases grupales incluidas.</p>
+          <p class="price">$720.000 COP</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pagos">
+      <h2>Control de Pagos</h2>
+      <form onsubmit="registrarPago(event)">
+        <input type="text" id="socioPago" placeholder="Nombre del socio" required>
+        <select id="planPago" required>
+          <option value="">Seleccione membresía...</option>
+          <option value="Mensual - $75.000">Mensual - $75.000</option>
+          <option value="Trimestral - $200.000">Trimestral - $200.000</option>
+          <option value="Anual - $720.000">Anual - $720.000</option>
+        </select>
+        <button type="submit">Registrar Pago</button>
+      </form>
+      <table>
+        <thead>
+          <tr><th>Socio</th><th>Membresía</th><th>Estado</th></tr>
+        </thead>
+        <tbody id="tablaPagos">
+          <tr><td>Carlos Pérez</td><td>Mensual - $75.000</td><td>Pagado</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <footer>
+    <p>Gym Control © 2026 - Proyecto Formativo ADSO SENA</p>
+  </footer>
+
+  <script>
+    function registrarUsuario(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value;
+      document.getElementById('msgUsuario').textContent = 'Usuario "' + nombre + '" registrado exitosamente.';
+      e.target.reset();
+    }
+    function registrarPago(e) {
+      e.preventDefault();
+      const socio = document.getElementById('socioPago').value;
+      const plan = document.getElementById('planPago').value;
+      const fila = `<tr><td>${socio}</td><td>${plan}</td><td>Pagado</td></tr>`;
+      document.getElementById('tablaPagos').innerHTML += fila;
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
